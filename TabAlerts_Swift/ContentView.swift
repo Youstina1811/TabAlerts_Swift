@@ -9,16 +9,17 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+        TabView {
+            HomeView()
+                .tabItem { Label("Home", systemImage: "house") }
 
-#Preview {
-    ContentView()
+            FavoritesView()
+                .tabItem { Label("Favorites", systemImage: "star") }
+
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gear") }
+        }
+        // Uncomment to turn tabs into swipeable pages like in your slide
+        // .tabViewStyle(.page)
+    }
 }
